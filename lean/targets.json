@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235913-9097-NearMaximalAlgebraicAreaOfSquareLatticeWalks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a walk $w$ on the square lattice starting at the origin, define its algebraic area by $A(w)=\\int_w y\\,dx$. A right step at height $y$ contributes $y$, a left step contributes $-y$, and a vertical step contributes zero. Let $T(L,a)$ count such walks of length $L$ with $A(w)=a$.\n\nProve that for all $n,k\\in\\mathbb{Z}_{\\ge 0}$ with $k<n$,\n\n$$\n\\begin{aligned}\nT(2n,n^2-k)&=2\\,\\operatorname{A029552}(k),\\\\\nT(2n+1,n^2+n-k)&=4\\,\\operatorname{A098613}(k).\n\\end{aligned}\n$$",
+          "title": "Near-maximal algebraic area of square-lattice walks",
+          "value": "The identities give exact counts for walks sufficiently close to maximal algebraic area. In each parity the count depends only on the area deficit and is expressed by integer partition numbers."
+        },
+        "zh": {
+          "statement": "对正方格上从原点出发的游走 $w$，定义代数面积 $A(w)=\\int_w y\\,dx$。在高度 $y$ 向右走一步对面积贡献 $y$，向左一步贡献 $-y$，竖直一步贡献为零。设 $T(L,a)$ 为走 $L$ 步且满足 $A(w)=a$ 的这类游走数。\n\n证明对所有满足 $k<n$ 的 $n,k\\in\\mathbb{Z}_{\\ge 0}$，都有\n\n$$\n\\begin{aligned}\nT(2n,n^2-k)&=2\\,\\operatorname{A029552}(k),\\\\\nT(2n+1,n^2+n-k)&=4\\,\\operatorname{A098613}(k).\n\\end{aligned}\n$$",
+          "title": "正方格游走的近极大代数面积",
+          "value": "这两个恒等式精确枚举代数面积接近最大值的游走。固定步数的奇偶性后，计数只取决于距最大面积的差，并可用整数分拆数表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei Zabolotskii"
+        ],
+        "locator": "OEIS A385672, the conjectural sentence beginning “It appears that” in FORMULA, with the algebraic-area convention in COMMENTS.",
+        "path": "README.md",
+        "prior_credit": "OEIS credits Andrei Zabolotskii as the author of the entry. The conjecture line is unsigned. The Trureturing proof establishes both identities in the linked formalization.",
+        "revision": "4e90d9bc2ed74737ae070f8dbbc88efd098797f1",
+        "sha256": "f2eec8ad510b8032086ee1f027301c7e59f252612b6d1ed95f50abbee8544118"
+      },
+      "state": "preparing",
+      "target_digest": "2f5e7e57f4304c7f297627f9bffe3c080c1eb48b653de3b66fb1cfec6f350d5a"
+    }
+  }
 }

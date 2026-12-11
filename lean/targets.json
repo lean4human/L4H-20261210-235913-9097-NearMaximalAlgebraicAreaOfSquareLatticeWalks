@@ -24,6 +24,30 @@
           "value": "这两个恒等式精确枚举代数面积接近最大值的游走。固定步数的奇偶性后，计数只取决于距最大面积的差，并可用整数分拆数表示。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict inequality excludes half-length zero and deficit equal to half-length, includes deficit zero, and retains all admissible summation endpoints. Both coefficient sums handle the empty partition correctly.",
+        "correspondence": {
+          "conclusion": "Each eligible parameter pair satisfies both exact equalities. The even walk count is twice its coefficient and the odd walk count is four times its coefficient, at their respective prescribed areas.",
+          "correspondence": "The source triangle and its program use the same signed area convention. The two linked generating functions yield the finite partition sums, and the target conjunction matches the complete conjecture sentence.",
+          "definitions": "The target enumerates length-indexed words in the four unit directions starting at height zero, accumulates signed horizontal contributions, and defines both coefficients by finite natural partition convolutions matching the source theta series.",
+          "hypotheses": "The parameters are natural numbers and the deficit is strictly below the half-length parameter. All four unit steps are available and the endpoint is arbitrary.",
+          "reviewer": "site-review-jU7EJdRL6c8lsGwi9KUNKf4t7vSh4x_vL-9xkG2T200",
+          "scope": "The scope is precisely both parity clauses of OEIS A385672 FORMULA. The closed-walk analog in CROSSREFS is a different counting object and supplies no additional independent question in this entry.",
+          "source_statement": "The original A385672 FORMULA contains one conjectural sentence giving both the even and odd length counting identities with the same strict deficit bound. The frozen original statement retains both clauses."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its mathematical objects without reliance on the upstream result. The separate pinned solution bridges the two step encodings and invokes the proved upstream conjunction.",
+        "domains": "Natural length and deficit, integer height and algebraic area, four-element step alphabet, finite natural partition sets, and natural-number cardinalities are faithful to the source.",
+        "evidence": {
+          "audit_sha256": "c884a4bc548631db58e7e64639822f926ce51f491a93fa33eb1e8ac0c6aeac2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "68efcbd8614efcab1f6543493c89f026cccaa5b7809702c8166aa624e227e6a3"
+        },
+        "nonvacuity": "The pair with half-length one and deficit zero is admissible and requires the nontrivial counts two and four. Partition counts and all walk counts have explicit finite definitions.",
+        "preparer": "site-publication-4e90d9bc2ed74737ae070f8dbbc88efd098797f1",
+        "reviewer": "site-review-jU7EJdRL6c8lsGwi9KUNKf4t7vSh4x_vL-9xkG2T200",
+        "source_sha256": "f2eec8ad510b8032086ee1f027301c7e59f252612b6d1ed95f50abbee8544118",
+        "target_digest": "2f5e7e57f4304c7f297627f9bffe3c080c1eb48b653de3b66fb1cfec6f350d5a"
+      },
       "source": {
         "authors": [
           "Andrei Zabolotskii"
@@ -34,7 +58,7 @@
         "revision": "4e90d9bc2ed74737ae070f8dbbc88efd098797f1",
         "sha256": "f2eec8ad510b8032086ee1f027301c7e59f252612b6d1ed95f50abbee8544118"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f5e7e57f4304c7f297627f9bffe3c080c1eb48b653de3b66fb1cfec6f350d5a"
     }
   }

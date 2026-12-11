@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a walk $w$ on the square lattice starting at the origin, define its algebraic area by $A(w)=\\int_w y\\,dx$. A right step at height $y$ contributes $y$, a left step contributes $-y$, and a vertical step contributes zero.",
+      "id": "signed-area",
+      "lean_fragment": "def a385672AreaFrom : ℤ → List (Bool × Bool) → ℤ\n  | _, [] => 0\n  | y, (false, false) :: w => y + a385672AreaFrom y w\n  | y, (false, true) :: w => -y + a385672AreaFrom y w\n  | y, (true, false) :: w => a385672AreaFrom (y + 1) w\n  | y, (true, true) :: w => a385672AreaFrom (y - 1) w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(L,a)$ count such walks of length $L$ with $A(w)=a$.",
+      "id": "walk-count",
+      "lean_fragment": "def a385672WalkCount (length : ℕ) (area : ℤ) : ℕ :=\n  (Finset.univ.filter fun w : Fin length → Bool × Bool =>\n    a385672AreaFrom 0 (List.ofFn w) = area).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p(m)$ be the number of integer partitions of $m$, with $p(0)=1$.",
+      "id": "partitions",
+      "lean_fragment": "def a385672PartitionCount (m : ℕ) : ℕ :=\n  Fintype.card m.Partition",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{A029552}(k)\n  &=p(k)+2\\sum_{\\substack{j\\ge 1\\\\j^2\\le k}}p(k-j^2),\\\\",
+      "id": "even-coefficient",
+      "lean_fragment": "def a385672EvenCoefficient (k : ℕ) : ℕ :=\n  a385672PartitionCount k +\n    2 * ∑ j ∈ (Finset.Icc 1 k).filter (fun j => j ^ 2 ≤ k),\n      a385672PartitionCount (k - j ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{A098613}(k)\n  &=\\sum_{\\substack{j\\ge 1\\\\j^2-j\\le k}}p\\bigl(k-(j^2-j)\\bigr).",
+      "id": "odd-coefficient",
+      "lean_fragment": "def a385672OddCoefficient (k : ℕ) : ℕ :=\n  ∑ j ∈ (Finset.Icc 1 (k + 1)).filter (fun j => j ^ 2 - j ≤ k),\n    a385672PartitionCount (k - (j ^ 2 - j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for all $n,k\\in\\mathbb{Z}_{\\ge 0}$ with $k<n$,\n\n$$\n\\begin{aligned}\nT(2n,n^2-k)&=2\\,\\operatorname{A029552}(k),\\\\",
+      "id": "even-identity",
+      "lean_fragment": "∀ n k : ℕ, k < n →\n    a385672WalkCount (2 * n) ((n : ℤ) ^ 2 - k) = 2 * a385672EvenCoefficient k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(2n+1,n^2+n-k)&=4\\,\\operatorname{A098613}(k).",
+      "id": "odd-identity",
+      "lean_fragment": "a385672WalkCount (2 * n + 1) ((n : ℤ) ^ 2 + n - k) =\n        4 * a385672OddCoefficient k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e90d9bc2ed74737ae070f8dbbc88efd098797f1",
+  "reading": {
+    "en": {
+      "contribution": "The target preserves both conjectural identities, with unrestricted endpoints, natural nonnegative deficits strictly less than the half-length parameter, and explicit finite partition-number expressions for the two theta coefficients.",
+      "credit": "The original source is the conjectural sentence in OEIS entry A385672 from 2025. The entry credits Andrei Zabolotskii as its author, while the conjecture line carries no separate signature. The pinned Trureturing theorem and Blueprint record the later proof of both identities.",
+      "motivation": "The number of square-lattice walks with a given signed area is an enumerative problem. The near-maximal regime asks whether the number of such walks depends only on the deficit from the maximal area once the parity of the length is fixed.",
+      "statement": "For a walk $w$ on the square lattice starting at the origin, define its algebraic area by $A(w)=\\int_w y\\,dx$. A right step at height $y$ contributes $y$, a left step contributes $-y$, and a vertical step contributes zero. Let $T(L,a)$ count such walks of length $L$ with $A(w)=a$.\n\nProve that for all $n,k\\in\\mathbb{Z}_{\\ge 0}$ with $k<n$,\n\n$$\n\\begin{aligned}\nT(2n,n^2-k)&=2\\,\\operatorname{A029552}(k),\\\\\nT(2n+1,n^2+n-k)&=4\\,\\operatorname{A098613}(k).\n\\end{aligned}\n$$",
+      "title": "Near-maximal algebraic area of square-lattice walks"
+    },
+    "zh": {
+      "contribution": "本目标保留原猜想的偶数步与奇数步两条精确等式，允许任意终点，要求非负整数亏量严格小于半步数参数，并以有限的整数分拆数之和定义两个拉马努金西塔函数系数。",
+      "credit": "原题见整数数列在线百科全书 A385672 词条的猜想句，词条日期为二零二五年，署名 Andrei Zabolotskii。猜想行没有独立署名。固定版本的 Trureturing 定理与蓝图记载了对两条等式的后续解答。",
+      "motivation": "按代数面积枚举正方格游走是一个计数组合问题。近极大面积的情形询问固定步数奇偶性后，游走数是否仅取决于面积相对最大值的亏量。",
+      "statement": "对正方格上从原点出发的游走 $w$，定义代数面积 $A(w)=\\int_w y\\,dx$。在高度 $y$ 向右走一步对面积贡献 $y$，向左一步贡献 $-y$，竖直一步贡献为零。设 $T(L,a)$ 为走 $L$ 步且满足 $A(w)=a$ 的这类游走数。\n\n证明对所有满足 $k<n$ 的 $n,k\\in\\mathbb{Z}_{\\ge 0}$，都有\n\n$$\n\\begin{aligned}\nT(2n,n^2-k)&=2\\,\\operatorname{A029552}(k),\\\\\nT(2n+1,n^2+n-k)&=4\\,\\operatorname{A098613}(k).\n\\end{aligned}\n$$",
+      "title": "正方格游走的近极大代数面积"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235913-9097-NearMaximalAlgebraicAreaOfSquareLatticeWalks",
+  "review_scope": {
+    "boundary_cases": "The strict inequality excludes half-length zero and deficit equal to half-length, includes deficit zero, and retains all admissible summation endpoints. Both coefficient sums handle the empty partition correctly.",
+    "correspondence": {
+      "conclusion": "Each eligible parameter pair satisfies both exact equalities. The even walk count is twice its coefficient and the odd walk count is four times its coefficient, at their respective prescribed areas.",
+      "correspondence": "The source triangle and its program use the same signed area convention. The two linked generating functions yield the finite partition sums, and the target conjunction matches the complete conjecture sentence.",
+      "definitions": "The target enumerates length-indexed words in the four unit directions starting at height zero, accumulates signed horizontal contributions, and defines both coefficients by finite natural partition convolutions matching the source theta series.",
+      "hypotheses": "The parameters are natural numbers and the deficit is strictly below the half-length parameter. All four unit steps are available and the endpoint is arbitrary.",
+      "reviewer": "site-review-jU7EJdRL6c8lsGwi9KUNKf4t7vSh4x_vL-9xkG2T200",
+      "scope": "The scope is precisely both parity clauses of OEIS A385672 FORMULA. The closed-walk analog in CROSSREFS is a different counting object and supplies no additional independent question in this entry.",
+      "source_statement": "The original A385672 FORMULA contains one conjectural sentence giving both the even and odd length counting identities with the same strict deficit bound. The frozen original statement retains both clauses."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its mathematical objects without reliance on the upstream result. The separate pinned solution bridges the two step encodings and invokes the proved upstream conjunction.",
+    "domains": "Natural length and deficit, integer height and algebraic area, four-element step alphabet, finite natural partition sets, and natural-number cardinalities are faithful to the source.",
+    "nonvacuity": "The pair with half-length one and deficit zero is admissible and requires the nontrivial counts two and four. Partition counts and all walk counts have explicit finite definitions.",
+    "preparer": "site-publication-4e90d9bc2ed74737ae070f8dbbc88efd098797f1",
+    "reviewer": "site-review-jU7EJdRL6c8lsGwi9KUNKf4t7vSh4x_vL-9xkG2T200",
+    "source_sha256": "f2eec8ad510b8032086ee1f027301c7e59f252612b6d1ed95f50abbee8544118",
+    "target_digest": "2f5e7e57f4304c7f297627f9bffe3c080c1eb48b653de3b66fb1cfec6f350d5a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrei Zabolotskii"
+    ],
+    "locator": "OEIS A385672, the conjectural sentence beginning “It appears that” in FORMULA, with the algebraic-area convention in COMMENTS.",
+    "path": "README.md",
+    "prior_credit": "OEIS credits Andrei Zabolotskii as the author of the entry. The conjecture line is unsigned. The Trureturing proof establishes both identities in the linked formalization.",
+    "revision": "4e90d9bc2ed74737ae070f8dbbc88efd098797f1",
+    "sha256": "f2eec8ad510b8032086ee1f027301c7e59f252612b6d1ed95f50abbee8544118"
+  },
+  "source_digest": "f2eec8ad510b8032086ee1f027301c7e59f252612b6d1ed95f50abbee8544118",
+  "sources": {
+    "README.md": {
+      "sha256": "f2eec8ad510b8032086ee1f027301c7e59f252612b6d1ed95f50abbee8544118"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The four pairs represent right, left, up, and down in that order.\ndef a385672AreaFrom : ℤ → List (Bool × Bool) → ℤ\n  | _, [] => 0\n  | y, (false, false) :: w => y + a385672AreaFrom y w\n  | y, (false, true) :: w => -y + a385672AreaFrom y w\n  | y, (true, false) :: w => a385672AreaFrom (y + 1) w\n  | y, (true, true) :: w => a385672AreaFrom (y - 1) w\n\ndef a385672WalkCount (length : ℕ) (area : ℤ) : ℕ :=\n  (Finset.univ.filter fun w : Fin length → Bool × Bool =>\n    a385672AreaFrom 0 (List.ofFn w) = area).card\n\ndef a385672PartitionCount (m : ℕ) : ℕ :=\n  Fintype.card m.Partition\n\ndef a385672EvenCoefficient (k : ℕ) : ℕ :=\n  a385672PartitionCount k +\n    2 * ∑ j ∈ (Finset.Icc 1 k).filter (fun j => j ^ 2 ≤ k),\n      a385672PartitionCount (k - j ^ 2)\n\ndef a385672OddCoefficient (k : ℕ) : ℕ :=\n  ∑ j ∈ (Finset.Icc 1 (k + 1)).filter (fun j => j ^ 2 - j ≤ k),\n    a385672PartitionCount (k - (j ^ 2 - j))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, k < n →\n    a385672WalkCount (2 * n) ((n : ℤ) ^ 2 - k) = 2 * a385672EvenCoefficient k ∧\n      a385672WalkCount (2 * n + 1) ((n : ℤ) ^ 2 + n - k) =\n        4 * a385672OddCoefficient k\n",
+    "state": "preparing",
+    "target_digest": "2f5e7e57f4304c7f297627f9bffe3c080c1eb48b653de3b66fb1cfec6f350d5a"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty word has area zero. Negative heights and negative intermediate areas are allowed by the integer height and area types.",
+      "clause": "signed-area",
+      "conclusion": "The recursively accumulated integer is the signed integral of height against horizontal displacement, which is precisely the convention in OEIS COMMENTS.",
+      "definitions": "The pair of Booleans encodes right, left, up and down bijectively. Right adds the current height, left subtracts it, and vertical moves change the height by one.",
+      "dependencies": "This is a structural recursion over an ordinary finite list using integer addition and negation. No claim about the conjecture is assumed.",
+      "hypotheses": "Steps are unit coordinate moves on the square lattice as stated in the frozen assumptions. There is no endpoint restriction or closing segment.",
+      "nonvacuity": "For instance an up step followed by a right step gives area one from the origin, so the sign convention is operative.",
+      "quantifiers": "The recursion covers every finite step word and every integer starting height, including the zero initial height used by the counting definition.",
+      "scope_and_credit": "This area convention appears in OEIS A385672 COMMENTS and its example and program. The starting point is fixed by the program at the origin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero allows the unique empty word. Its area is zero. Any integer area outside the attainable range gives an empty filtered set.",
+      "clause": "walk-count",
+      "conclusion": "The cardinality counts precisely the walks of the given length with that exact signed area. The horizontal position need not be stored because area depends only on the heights and horizontal moves.",
+      "definitions": "A map from the length-indexed finite type is converted to its ordered list of steps, evaluated from height zero, filtered by equality of area and counted.",
+      "dependencies": "Mathlib finite indices, Boolean pairs, list conversion and finite-set cardinality supply the count without an external enumeration oracle.",
+      "hypotheses": "The frozen assumptions require unit right, left, up or down steps and allow every endpoint. Starting at the origin determines a unique walk for every direction word.",
+      "nonvacuity": "The finite type has four choices at each position, giving a genuine finite count, and the source example and program enumerate these same walks.",
+      "quantifiers": "For each natural length and each integer area, the count ranges over all maps from the finite set of positions to the four possible unit directions.",
+      "scope_and_credit": "This is the triangle defined at OEIS A385672 with its signed extension as described in COMMENTS. The conjecture uses only positive near-maximal areas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the only partition is the empty partition, so the count is one as explicitly required in both languages.",
+      "clause": "partitions",
+      "conclusion": "Taking the cardinality of the partition type gives exactly the partition number introduced in the frozen assumptions.",
+      "definitions": "The Mathlib natural-number partition type consists of unordered positive parts summing to the given integer. Its finite cardinality is the standard partition number.",
+      "dependencies": "The finite partition type and its Fintype instance are provided by Mathlib. The ordinary Euler partition generating function explains the coefficient interpretation.",
+      "hypotheses": "The index is a natural number, matching the nonnegative exponents in the reciprocal Euler product. No restriction on the number or size of the parts is added.",
+      "nonvacuity": "Natural numbers have partitions, including the empty partition of zero and the one-part partition of each positive number.",
+      "quantifiers": "The function is defined for every natural integer argument, including zero, as required by both coefficient sequences.",
+      "scope_and_credit": "The partition form interprets the two linked OEIS theta-series coefficient sequences, as registered in the fixed dossier and Blueprint definitions. It introduces no extra conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At deficit zero the interval from one to zero is empty, leaving the partition number of zero. A square equal to the deficit is included and contributes the partition number of zero.",
+      "clause": "even-coefficient",
+      "conclusion": "The partition number at the deficit plus twice the sum over the positive square offsets is exactly the coefficient expression in the frozen manuscript.",
+      "definitions": "The source link names the expansion of the Ramanujan theta function phi divided by f of negative x. The constant term of phi is one and each positive square contributes twice, giving this partition convolution.",
+      "dependencies": "The finite set interval and filter implement the stated sum. For a positive index its square is at least the index, so the upper interval bound loses no admissible term.",
+      "hypotheses": "All admitted indices satisfy that their square is at most the deficit, so the natural subtraction in the partition argument is exact and never truncated.",
+      "nonvacuity": "The coefficient is well-defined and positive for every nonnegative deficit because the unrestricted partition term is present.",
+      "quantifiers": "The coefficient formula is for each nonnegative deficit. The summation index runs over positive integers whose squares do not exceed that deficit.",
+      "scope_and_credit": "The OEIS A385672 FORMULA links A029552 as the even coefficient. The theta generating function and its partition form are explicitly recorded in the pinned dossier and Blueprint Definition 1.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At deficit zero the interval from one to one contains the zero-offset term, yielding the partition number of zero. Equality of offset and deficit is allowed.",
+      "clause": "odd-coefficient",
+      "conclusion": "The finite sum is exactly the stated odd coefficient, with no doubling inside the coefficient and with the positive-index term at one retained.",
+      "definitions": "The source link names the expansion of the Ramanujan theta function psi of x squared divided by f of negative x. Reindexing its numerator by positive integers gives square-minus-index offsets and the displayed partition convolution.",
+      "dependencies": "The finite interval ends at the deficit plus one because square-minus-index is at least index minus one for every positive index, so every eligible term is represented.",
+      "hypotheses": "The filter ensures the offset is at most the deficit. The index is positive, so both natural subtractions in the offset and the partition argument express their intended nonnegative differences.",
+      "nonvacuity": "Index one is always admitted and gives the partition number at the deficit, ensuring that the coefficient sum is genuinely populated.",
+      "quantifiers": "For every nonnegative deficit the sum is over positive integers whose square minus themselves does not exceed that deficit.",
+      "scope_and_credit": "The OEIS A385672 FORMULA links A098613 as the odd coefficient. The generating function and finite partition sum are registered in the pinned dossier and Blueprint Definition 1.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No pair with n zero satisfies the bound. Deficit zero and deficit one less than n are included, while deficit equal to n is excluded exactly as in the source.",
+      "clause": "even-identity",
+      "conclusion": "The left conjunct is equality of the walk count at the prescribed area with twice the even coefficient. It proves the stated identity in the positive direction for every eligible pair.",
+      "definitions": "Length is twice n and the area is the integer square of n minus the deficit, using the signed walk count and the even coefficient defined above.",
+      "dependencies": "The conclusion depends on the local finite walk count and even partition convolution. Mathlib supplies the underlying types and arithmetic, without assuming the conjecture.",
+      "hypotheses": "The strict bound is exactly the condition in OEIS FORMULA. It ensures a positive half-length and a nonnegative deficit smaller than that half-length.",
+      "nonvacuity": "At n one and deficit zero the statement demands two walks of length two and area one, which matches the first relevant entry of the OEIS triangle.",
+      "quantifiers": "Both n and the deficit k range over all natural numbers. The single universally quantified implication uses the strict inequality of deficit less than n.",
+      "scope_and_credit": "This is the first clause of the single unsigned conjectural sentence in A385672 FORMULA. The entry credits Andrei Zabolotskii in 2025 and the fixed Trureturing result answers that clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound excludes n zero and the deficit equal to n. Deficit zero is included and the coefficient includes its index-one zero-offset term.",
+      "clause": "odd-identity",
+      "conclusion": "The right conjunct asserts that the number of walks with the specified odd length and exact area equals four times the odd coefficient, in the same direction as the OEIS conjecture.",
+      "definitions": "Length is twice n plus one. The area is the integer square of n plus n minus the deficit. The coefficient uses the odd square-minus-index convolution.",
+      "dependencies": "The local finite walk count and odd coefficient definitions express the conclusion without an imported proof. Integer coercions in the area avoid unintended natural subtraction.",
+      "hypotheses": "The only numerical hypothesis is that the deficit is strictly less than n, as stated for the second identity in the original formula line.",
+      "nonvacuity": "For n one and deficit zero the conjecture gives four walks of length three and area two, as recorded in the OEIS triangle.",
+      "quantifiers": "The odd clause is under the same universal natural-number quantifiers and strict implication as the even clause in the frozen target.",
+      "scope_and_credit": "This is the second clause in the same A385672 FORMULA sentence, with the same unsigned authorship status. The fixed Trureturing theorem establishes the complete conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "68efcbd8614efcab1f6543493c89f026cccaa5b7809702c8166aa624e227e6a3",
+  "repository": "lean4human/L4H-20261210-235913-9097-NearMaximalAlgebraicAreaOfSquareLatticeWalks",
+  "reviewer_operation": "site-review-jU7EJdRL6c8lsGwi9KUNKf4t7vSh4x_vL-9xkG2T200",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen OEIS A385672 entry was independently read, including its triangle definition, COMMENTS, FORMULA, EXAMPLE, PROG, CROSSREFS and AUTHOR lines. Its sole conjectural sentence contains the two parity identities, both with the strict bound on the nonnegative deficit. Both conclusions and all definitions are represented in the frozen manuscript and Lean target, including the signed integral convention, origin, unrestricted endpoint, ordinary partition counts and both theta-coefficient convolutions. The distinct closed-walk analog is only a cross-reference. The fixed dossier and Blueprint trace the solution theorem to this same external conjecture, and the unsigned conjecture line is distinguished from the entry author credit.",
+  "source_digest": "f2eec8ad510b8032086ee1f027301c7e59f252612b6d1ed95f50abbee8544118",
+  "target_id": "proposition"
+}
